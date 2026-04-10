@@ -1,20 +1,21 @@
 {
   "compilerOptions": {
-    "target": "esnext",
-    "module": "esnext",
-    "moduleResolution": "node",
-    "strict": true,
-    "jsx": "preserve",
-    "sourceMap": true,
-    "resolveJsonModule": true,
-    "esModuleInterop": true,
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
     "skipLibCheck": true,
-    "importHelpers": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
     "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames": true,
-    "lib": ["esnext", "dom"],
-    "types": ["vite/client", "node", "vue-sweetalert2"],
-    "typeRoots": ["../../../node_modules/@types", "node_modules/@types"],
+    "esModuleInterop": true,
     "baseUrl": ".",
     "paths": {
       "core/*": ["src/core/*"],
@@ -26,10 +27,23 @@
       "modules/*": ["src/modules/*"],
       "router/*": ["src/router/*"],
       "router": ["src/router/index"],
-      "utils/*": ["src/utils/*"],
-      "mixins": ["src/mixins/index.ts"],
+      "utils/*": ["src/utils/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue"],
-  "exclude": ["node_modules", "node_modules/**"]
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
+  "exclude": [
+    "src/**/*.vue",
+    "src/**/*.js",
+    "src/utils/extractStore.ts",
+    "src/router/index.ts",
+    "src/components/element-plus.ts",
+    "src/components/index.ts",
+    "src/core/emitter.ts",
+    "src/core/env.ts",
+    "src/main.ts",
+    "src/modules/**/store/actions.ts",
+    "src/modules/**/store/getters.ts",
+    "src/modules/**/store/state.ts"
+  ],
+  "references": [{ "path": "./tsconfig.node.json" }]
 }
