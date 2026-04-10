@@ -1,22 +1,21 @@
-import { useDashboardStore } from 'modules/dashboard/store';
-import { useAuthStore } from 'modules/auth/store';
-import { defineStore } from 'pinia'
+import { useDashboardStore } from 'modules/dashboard/store'
+import { useAuthStore } from 'modules/auth/store'
+import { create } from 'zustand'
 
-export const globalStore = defineStore('global', {
-  state: () => ({
-    loading: false,
-  }),
-  actions: {
-    async actLoading(status: boolean) {
-      this.loading = status
-    },
-  },
-})
+interface GlobalState {
+  loading: boolean
+  actLoading: (status: boolean) => void
+}
+
+export const useGlobalStore = create<GlobalState>((set) => ({
+  loading: false,
+  actLoading: (status: boolean) => set({ loading: status }),
+}))
 
 const useStore = () => ({
   dashboard: useDashboardStore(),
   auth: useAuthStore(),
-  global: globalStore(),
-});
+  global: useGlobalStore(),
+})
 
-export default useStore;
+export default useStore

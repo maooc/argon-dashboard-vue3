@@ -1,25 +1,14 @@
-import vue from '@vitejs/plugin-vue'
+import react from '@vitejs/plugin-react'
 import path from 'path'
 import { defineConfig } from 'vite'
-const { visualizer } = require('rollup-plugin-visualizer')
-import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
+import tsconfigPaths from 'vite-tsconfig-paths'
 
 const resolvePath = (dir: string) => {
   return path.resolve(__dirname, 'src', dir)
 }
 
 export default defineConfig({
-  plugins: [
-    vue(),
-    AutoImport({
-      resolvers: [ElementPlusResolver()],
-    }),
-    Components({
-      resolvers: [ElementPlusResolver({ importStyle: 'sass' })],
-    }),
-  ],
+  plugins: [react(), tsconfigPaths()],
   resolve: {
     alias: {
       assets: resolvePath('assets'),
@@ -30,41 +19,20 @@ export default defineConfig({
       router: resolvePath('router'),
       components: resolvePath('components'),
       utils: resolvePath('utils'),
-      mixins: resolvePath('mixins'),
       '@': path.resolve(__dirname, './src'),
     },
   },
   css: {
     preprocessorOptions: {
       scss: {
-        additionalData: `@use "assets/css/element/index.scss" as *;`,
+        additionalData: `@use "assets/css/var.scss" as *;`,
       },
     },
   },
   build: {
-    rollupOptions: {
-      plugins: [visualizer()],
-      output: {
-        manualChunks(id) {
-          if (id.includes('element-plus')) {
-            return 'elm'
-          }
-          if (id.includes('lodash')) {
-            return 'lodash'
-          }
-          if (id.includes('element-plus')) {
-            return 'elm'
-          }
-          if (id.includes('@sentry')) {
-            return 'sentry'
-          }
-          if (id.includes('node_modules')) {
-            return 'vendor'
-          }
-        },
-      },
-    },
     sourcemap: true,
   },
-  optimizeDeps: {},
+  server: {
+    port: 3000,
+  },
 })
